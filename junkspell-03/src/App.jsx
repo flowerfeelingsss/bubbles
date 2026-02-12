@@ -38,7 +38,9 @@ export default function App() {
         <div 
         key={bubble.id} 
         className="bubble" 
-        style={{ left: `${bubble.x}%` }}>
+        style={{ 
+          left: `${bubble.x}%`,
+          bottom: `0px` }}>
           {bubble.text}
         </div>
       ))}
