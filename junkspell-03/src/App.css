@@ -13,7 +13,8 @@ html, body {
 }
 
 .wordInput {
-  position: absolute;
+  position: relative;
+  z-index: 1;
   bottom: 20px;
   left: 50%;
   font-size: 30px;
@@ -21,4 +22,22 @@ html, body {
   transform: translateX(-50%);
 }
 
+.bubbleContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: white;;
+}
 
+.bubble {
+  position: absolute;
+}
+
+
+  .inputDock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
