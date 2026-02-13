@@ -9,11 +9,15 @@ export default function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       setBubbleWords(prev =>
-        prev.map(bubble => ({
-          ...bubble,
-          y: bubble.y + 1,
-          x: bubble.x + bubble.vx
-        }))
+        prev.map(bubble => {
+          const nextPhase = bubble.phase + bubble.phaseSpeed
+          return {
+            ...bubble,
+            y: bubble.y + 1,
+            phase: nextPhase,
+            x: bubble.baseX + Math.sin(nextPhase) * bubble.amp
+          }
+        })
       )
     }, 16)
   
@@ -38,9 +42,12 @@ export default function App() {
               {
                 id: Date.now(),
                 text: currentText,
-                x: Math.random() * 100,
+                baseX: Math.random() * 100,
+                x: 0,
                 y: 0,
-                vx: (Math.random() - 0.5) * 0.1
+                phase: Math.random() * Math.PI * 2,
+                phaseSpeed: 0.02,
+                amp: 2
               }
             ])
             setCurrentText("")
@@ -71,4 +78,3 @@ export default function App() {
 
 
 
-//if (e.key === " " && currentText.trim() !== "") {
