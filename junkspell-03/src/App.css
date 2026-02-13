@@ -1,7 +1,7 @@
 .app {
   height: 100vh;
   width: 100vw;
-  background: #0b0f1a;
+  background: #ffffff;
   position: relative;
 }
 
@@ -20,6 +20,7 @@ html, body {
   font-size: 30px;
   height: 56px;
   transform: translateX(-50%);
+  color: #000000;
 }
 
 .bubbleContainer {
@@ -29,15 +30,68 @@ html, body {
   color: white;;
 }
 
-.bubble {
-  position: absolute;
-}
-
 
   .inputDock {
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .bubble {
+    position: absolute;
+  
+    /* force an oval “cloud” shape */
+    width: 280px;
+    height: 220px;
+    border-radius: 50%;
+    background: transparent;
+  
+    display: grid;
+    place-items: center;
+  
+    color: 000000;
+    font-size: 18px;
+  
+    /* IMPORTANT: no harsh edges */
+    overflow: visible;
+  }
+  
+  /* soft ring / cloud */
+  .bubble::before {
+    content: "";
+    position: absolute;
+    inset: -60px;           /* lets the blur spill outside the oval */
+    border-radius: 50%;
+  
+    background:
+      radial-gradient(circle at 55% 45%,
+        rgba(255,255,255,0.85) 0%,
+        rgba(255,255,255,0.45) 30%,
+        rgba(60,120,255,0.55) 48%,
+        rgba(60,120,255,0.12) 72%,
+        rgba(60,120,255,0.00) 100%
+      );
+  
+    filter: blur(22px);
+    opacity: 0.95;
+  }
+  
+  /* grain */
+  .bubble::after {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+  
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    opacity: 0.45;
+    filter: blur(0.2px);
+  }
+  
+  .bubble > * {
+    position: relative;
     z-index: 1;
   }
