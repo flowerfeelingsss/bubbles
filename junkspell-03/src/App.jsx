@@ -9,15 +9,17 @@ export default function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       setBubbleWords(prev =>
-        prev.map(bubble => {
-          const nextPhase = bubble.phase + bubble.phaseSpeed
-          return {
-            ...bubble,
-            y: bubble.y + 1,
-            phase: nextPhase,
-            x: bubble.baseX + Math.sin(nextPhase) * bubble.amp
-          }
-        })
+        prev
+          .map(bubble => {
+            const nextPhase = bubble.phase + bubble.phaseSpeed
+            return {
+              ...bubble,
+              y: bubble.y + 1,
+              phase: nextPhase,
+              x: bubble.baseX + Math.sin(nextPhase) * bubble.amp
+            }
+          })
+          .filter(bubble => bubble.y < window.innerHeight)
       )
     }, 16)
   
