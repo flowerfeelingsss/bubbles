@@ -42,7 +42,7 @@ html, body {
   .bubble {
     position: absolute;
   
-    /* force an oval “cloud” shape */
+
     width: 280px;
     height: 220px;
     border-radius: 50%;
@@ -51,44 +51,59 @@ html, body {
     display: grid;
     place-items: center;
   
-    color: 000000;
+    color: black;
     font-size: 18px;
   
-    /* IMPORTANT: no harsh edges */
+ 
     overflow: visible;
+    pointer-events: none;
   }
   
   /* soft ring / cloud */
   .bubble::before {
     content: "";
     position: absolute;
-    inset: -60px;           /* lets the blur spill outside the oval */
-    border-radius: 50%;
-  
+    inset: -140px;
+    border-radius: 999px;
+    transform: translateZ(0);
     background:
-      radial-gradient(circle at 55% 45%,
-        rgba(255,255,255,0.85) 0%,
-        rgba(255,255,255,0.45) 30%,
-        rgba(60,120,255,0.55) 48%,
-        rgba(60,120,255,0.12) 72%,
-        rgba(60,120,255,0.00) 100%
-      );
-  
-    filter: blur(22px);
+    radial-gradient(circle at 50% 50%,
+      rgba(255,255,255,0.0) 0%,
+      rgba(255,255,255,0.0) 40%,
+      rgba(60,120,255,0.85) 46%,
+      rgba(60,120,255,0.60) 52%,
+      rgba(60,120,255,0.30) 58%,
+      rgba(60,120,255,0.10) 62%,
+      rgba(60,120,255,0.00) 66%
+    );
+
+    filter: blur(34px);
+ 
     opacity: 0.95;
+
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 62%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 62%);
   }
   
-  /* grain */
   .bubble::after {
     content: "";
     position: absolute;
-    inset: -60px;
-    border-radius: 50%;
+    inset: -140px;
+    border-radius: 999px;
   
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-    mix-blend-mode: soft-light;
-    opacity: 0.45;
-    filter: blur(0.2px);
+    /* stronger grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  
+    /* make it read like film grain */
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+    filter: contrast(160%) brightness(110%);
+    transform: translateZ(0);
+    pointer-events: none;
+
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 62%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 62%);
   }
   
   .bubble > * {
