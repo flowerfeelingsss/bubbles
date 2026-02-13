@@ -1,9 +1,25 @@
-import { useState } from 'react'
+
+import { useState, useEffect } from 'react'
 import './App.css'
 
 export default function App() {
   const [currentText, setCurrentText] = useState("")
   const [bubbleWords, setBubbleWords] = useState([])
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbleWords(prev =>
+        prev.map(bubble => ({
+          ...bubble,
+          y: bubble.y + 1,
+          x: bubble.x + bubble.vx
+        }))
+      )
+    }, 16)
+  
+    return () => clearInterval(interval)
+  }, [])
+  
   return (
     
     <div className="app">
@@ -22,7 +38,9 @@ export default function App() {
               {
                 id: Date.now(),
                 text: currentText,
-                x: Math.random() * 100
+                x: Math.random() * 100,
+                y: 0,
+                vx: (Math.random() - 0.5) * 0.1
               }
             ])
             setCurrentText("")
@@ -40,7 +58,8 @@ export default function App() {
         className="bubble" 
         style={{ 
           left: `${bubble.x}%`,
-          bottom: `0px` }}>
+          bottom: `100px`,
+          transform: `translateY(-${bubble.y}px)` }}>
           {bubble.text}
         </div>
       ))}
