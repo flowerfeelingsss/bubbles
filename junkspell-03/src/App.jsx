@@ -44,7 +44,7 @@ export default function App() {
               {
                 id: Date.now(),
                 text: currentText,
-                baseX: Math.random() * 100,
+                baseX: Math.random() * 80,
                 x: 0,
                 y: 0,
                 phase: Math.random() * Math.PI * 2,
