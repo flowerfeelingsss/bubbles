@@ -127,7 +127,7 @@ html, body {
     radial-gradient(circle at 50% 50%,
       rgba(255, 255, 255, 0) 0%,
       rgba(255, 255, 255, 0) 40%,
-      rgba(60, 162, 255, 0.85) 46%,
+      rgba(60, 162, 255, 0.50) 46%,
       rgba(60, 174, 255, 0.6) 52%,
       rgba(60, 120, 255, 0.3) 58%,
       rgba(60, 120, 255, 0.1) 62%,
@@ -174,18 +174,39 @@ html, body {
 }
 
 
-.sideText {
+.sideTextContainer {
   position: fixed;
   left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  height: 100vh;
+  width: 50px;
+  overflow: hidden;
+  z-index: 0;
+}
 
+.sideTextWrapper {
+  display: flex;
+  flex-direction: column;
+  animation: scrollDown 60s linear infinite;
+}
+
+.sideText {
   writing-mode: vertical-rl;
   text-orientation: mixed;
-
   font-size: 14px;
   letter-spacing: 2px;
   color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  padding: 20px 0;
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 .wordInput::placeholder {

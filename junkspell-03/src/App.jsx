@@ -105,8 +105,19 @@ export default function App() {
       ))}
     </div>
 
-    <div className="sideText">
-    INHALE // EXHALE
+    <div className="sideTextContainer">
+      <div className="sideTextWrapper">
+        {Array.from({ length: 20 }).map((_, i) => (
+          <div key={i} className="sideText">
+            I N H A L E        /        E X H A L E
+          </div>
+        ))}
+        {Array.from({ length: 20 }).map((_, i) => (
+          <div key={`duplicate-${i}`} className="sideText">
+            I N H A L E        /        E X H A L E
+          </div>
+        ))}
+      </div>
     </div>
 
     </div>
