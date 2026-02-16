@@ -13,16 +13,31 @@ html, body {
   padding: 0;
   overflow: hidden;
 }
-
 .wordInput {
   position: relative;
   z-index: 1;
   bottom: 20px;
   left: 50%;
-  font-size: 30px;
-  height: 56px;
   transform: translateX(-50%);
-  color: #000000;
+
+  width: min(90vw, 600px);
+  height: 60px;
+  padding: 14px 18px;
+
+  font-size: 20px;
+  color: #000;
+
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+
+  box-shadow:8px 8px 0 #393939;
+
+  outline: none;
+}
+
+.wordInput::placeholder {
+  color: rgba(0, 0, 0, 0.5);
 }
 
 .bubbleContainer {
@@ -58,7 +73,8 @@ html, body {
   
  
     overflow: visible;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
   }
   
   /* soft ring / cloud */
@@ -112,3 +128,26 @@ html, body {
     position: relative;
     z-index: 1;
   }
+
+  .bubble::before,
+  .bubble::after {
+  pointer-events: none;
+}
+
+.sideText {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.wordInput::placeholder {
+  color: rgba(0,0,0,0.45);
+}

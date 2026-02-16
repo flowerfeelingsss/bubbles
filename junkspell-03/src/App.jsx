@@ -25,6 +25,18 @@ export default function App() {
   
     return () => clearInterval(interval)
   }, [])
+
+
+  useEffect(() => {
+    const handleKeyDown = () => {
+      const input = document.querySelector(".wordInput")
+      if (input) input.focus()
+    }
+  
+    window.addEventListener("keydown", handleKeyDown)
+  
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [])
   
   return (
     
@@ -35,23 +47,28 @@ export default function App() {
         
         className="wordInput" 
         value={currentText} 
+        placeholder="Let your troubles float away on bubbles"
         onChange={(e) => setCurrentText(e.target.value)} 
         onKeyDown={(e) => {
           if ((e.key === " " || e.key === "Enter") && currentText.trim() !== "") {
             e.preventDefault()
+          
+            const baseX = 15 + Math.random() * 70
+          
             setBubbleWords(prev => [
               ...prev,
               {
                 id: Date.now(),
                 text: currentText,
-                baseX: Math.random() * 80,
-                x: 0,
+                baseX,
+                x: baseX,
                 y: 0,
                 phase: Math.random() * Math.PI * 2,
                 phaseSpeed: 0.02,
                 amp: 2
               }
             ])
+          
             setCurrentText("")
           }
         }} />
@@ -65,6 +82,9 @@ export default function App() {
         <div 
         key={bubble.id} 
         className="bubble" 
+        onClick={() => {
+          setBubbleWords(prev => prev.filter(b => b.id !== bubble.id))
+        }}
         style={{ 
           left: `${bubble.x}%`,
           bottom: `100px`,
@@ -72,6 +92,10 @@ export default function App() {
           {bubble.text}
         </div>
       ))}
+    </div>
+
+    <div className="sideText">
+    INHALE // EXHALE
     </div>
 
     </div>
