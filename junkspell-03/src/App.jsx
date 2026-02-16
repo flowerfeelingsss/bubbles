@@ -83,12 +83,23 @@ export default function App() {
         key={bubble.id} 
         className="bubble" 
         onClick={() => {
-          setBubbleWords(prev => prev.filter(b => b.id !== bubble.id))
+          // Start fade out
+          setBubbleWords(prev =>
+            prev.map(b =>
+              b.id === bubble.id ? { ...b, isFading: true } : b
+            )
+          )
+        
+          setTimeout(() => {
+            setBubbleWords(prev => prev.filter(b => b.id !== bubble.id))
+          }, 300)
         }}
         style={{ 
           left: `${bubble.x}%`,
           bottom: `100px`,
-          transform: `translateY(-${bubble.y}px)` }}>
+          transform: `translateY(-${bubble.y}px)`,
+          opacity: bubble.isFading ? 0 : 1
+        }}>
           {bubble.text}
         </div>
       ))}
